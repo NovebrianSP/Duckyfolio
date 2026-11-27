@@ -6,9 +6,20 @@ export type Project = {
   tech: string[];
   createdAt: string;
   githubUrl: string;
+  demoUrl?: string;
 };
 
 export const projects: Project[] = [
+  {
+    id: "Fintrack",
+    title: "Fintrack - Personal Finance Management App",
+    image: "/fintrack.png",
+    desc: "Fintrack is a comprehensive personal finance management application that helps users track their income, expenses, and savings goals. It features a clean, modern interface built with React and TypeScript, ensuring a seamless user experience.",
+    tech: ["VUE.JS", "TYPESCRIPT", "SUPABASE", "TAILWIND CSS"],
+    createdAt: "November 27, 2026",
+    githubUrl: "https://github.com/NovebrianSP/fintrack",
+    demoUrl: "https://nvbrn-fintrack.vercel.app/",
+  },
   {
     id: "locatour",
     title: "Locatour - Virtual Travel Destination App",

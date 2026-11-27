@@ -17,7 +17,7 @@ import { useWaveTransition } from "@/components/WaveTransition";
 
 export default function AboutPage() {
   const [activeSection, setActiveSection] = useState<
-    "about" | "education" | "skills"
+    "about" | "education" | "experience" | "skills"
   >("about");
   const {
     theme,
@@ -267,6 +267,21 @@ export default function AboutPage() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveSection("experience")}
+            className={`cursor-pointer rounded-xl px-6 py-4 text-center text-lg font-bold shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 active:scale-95 ${
+              activeSection === "experience"
+                ? isDarkMode
+                  ? "bg-cyan-500 text-slate-950"
+                  : "bg-white text-blue-900"
+                : isDarkMode
+                  ? "bg-slate-900/60 text-slate-300"
+                  : "bg-white/20 text-white hover:bg-white/35"
+            }`}
+          >
+            Experience
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveSection("skills")}
             className={`cursor-pointer rounded-xl px-6 py-4 text-center text-lg font-bold shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 active:scale-95 ${
               activeSection === "skills"
@@ -453,6 +468,64 @@ export default function AboutPage() {
                   >
                     SMA Negeri 3 Klaten
                   </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {activeSection === "experience" && (
+            <motion.div
+              key="experience"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`rounded-3xl border p-6 backdrop-blur-lg md:p-10 ${isDarkMode ? "bg-slate-900/40 border-slate-800" : "bg-white/10 border-white/20"}`}
+            >
+              <div className="mb-8 flex items-center gap-3">
+                <Briefcase
+                  className={isDarkMode ? "text-cyan-400" : "text-blue-200"}
+                  size={28}
+                />
+                <h2 className="text-3xl font-bold tracking-tight">
+                  Volunteer &amp; Experience
+                </h2>
+              </div>
+              <div className="space-y-8 text-lg">
+                <div className="border-l-4 border-cyan-400 pl-5">
+                  <div className="flex flex-col justify-between gap-2 md:flex-row">
+                    <h3 className="font-bold">Web Developer Intern (Maganghub)</h3>
+                    <span className="font-semibold opacity-80">
+                      11/2026 - Present
+                    </span>
+                  </div>
+                  <p
+                    className={`font-semibold ${
+                      isDarkMode ? "text-slate-100" : "text-[#0B192C]"
+                    }`}
+                  >
+                    Yayasan Smart Cendekia
+                  </p>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base opacity-90">
+                    <li>
+                      Maintained, updated, and optimized the foundation&apos;s
+                      primary WordPress-based landing page to ensure seamless
+                      performance and up-to-date information.
+                    </li>
+                    <li>
+                      Designed and developed an internal web dashboard to
+                      streamline and monitor the foundation&apos;s financial
+                      cash flow reports.
+                    </li>
+                    <li>
+                      Built a daily activities plan tracking module to enhance
+                      team productivity, accountability, and workflow
+                      transparency.
+                    </li>
+                    <li>
+                      Developed a digital meeting management and minutes-of-
+                      meeting (MoM) archiving feature to centralize internal
+                      documentation.
+                    </li>
+                  </ul>
                 </div>
                 <div className="border-l-4 border-cyan-400 pl-5">
                   <h3 className="font-bold">

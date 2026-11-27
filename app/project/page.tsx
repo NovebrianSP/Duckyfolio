@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import React, { useRef, useState, useEffect } from "react";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   Sun,
   Moon,
@@ -24,6 +29,7 @@ function truncateText(text: string, maxLength: number) {
 }
 
 export default function ProjectPage() {
+  const projectScrollerRef = useRef<HTMLDivElement>(null);
   const {
     theme,
     isDarkMode,
@@ -47,9 +53,42 @@ export default function ProjectPage() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-  const duckX = useTransform(scrollYProgress, [0, 1], ["0%", "95%"]);
+  useEffect(() => {
+    const scroller = projectScrollerRef.current;
+    if (!scroller) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) return;
+
+      const delta = event.deltaX || event.deltaY;
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (!delta || maxScroll <= 0) return;
+
+      const currentScrollLeft = scroller.scrollLeft;
+      if (
+        (delta < 0 && currentScrollLeft <= 0.5) ||
+        (delta > 0 && maxScroll - currentScrollLeft <= 1)
+      ) {
+        return;
+      }
+
+      const nextScrollLeft = Math.max(0, Math.min(maxScroll, currentScrollLeft + delta));
+      if (nextScrollLeft === currentScrollLeft) return;
+
+      event.preventDefault();
+      scroller.scrollLeft = nextScrollLeft;
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
+  }, []);
+
+  const { scrollXProgress } = useScroll({
+    container: projectScrollerRef,
+    axis: "x",
+  });
+  const scaleX = useSpring(scrollXProgress, { stiffness: 100, damping: 30 });
+  const duckX = useTransform(scrollXProgress, [0, 1], ["0%", "95%"]);
 
   const TECH_STACKS = {
     laravel: { name: "Laravel", isMain: false },
@@ -236,7 +275,7 @@ export default function ProjectPage() {
         <span className="hidden sm:inline">Back to the Diver</span>
       </button>
 
-      <div className="max-w-4xl w-full space-y-24 z-20 relative">
+      <div className="z-20 relative w-full max-w-4xl">
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Briefcase
@@ -247,28 +286,39 @@ export default function ProjectPage() {
               Project Exploration
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            ref={projectScrollerRef}
+            className="no-scrollbar flex w-full touch-pan-x items-stretch gap-6 overflow-x-auto overscroll-x-contain pb-3"
+            aria-label="Project list. Scroll horizontally to explore."
+            tabIndex={0}
+          >
             {projects.map((project) => (
-              <Link
+              <div
                 key={project.id}
-                href={`/project/showcase/${project.id}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  void navigate(
-                    `/project/showcase/${project.id}`,
-                    "Diving into showcase...",
-                  );
-                }}
-                className="block h-full"
+                className="block h-[340px] w-[85vw] min-w-[280px] max-w-[420px] shrink-0"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   whileHover={{ y: -6 }}
-                  className={`h-full min-h-[290px] cursor-pointer rounded-2xl border p-6 text-left backdrop-blur-md transition-all group ${isDarkMode ? "bg-slate-900/50 border-slate-800/80 hover:border-cyan-400" : "bg-white/10 border-white/10 hover:border-white"}`}
+                  className={`group relative h-full cursor-pointer rounded-2xl border p-6 text-left backdrop-blur-md transition-colors ${isDarkMode ? "bg-slate-900/50 border-slate-800/80 hover:border-cyan-400" : "bg-white/10 border-white/10 hover:border-white"}`}
                 >
-                  <div className="flex h-full flex-col justify-between">
+                  <Link
+                    href={`/project/showcase/${project.id}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      void navigate(
+                        `/project/showcase/${project.id}`,
+                        "Diving into showcase...",
+                      );
+                    }}
+                    aria-label={`View details for ${project.title}`}
+                    className="absolute inset-0 z-0 rounded-2xl"
+                  >
+                    <span className="sr-only">View project details</span>
+                  </Link>
+                  <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between">
                     <div>
                       <div className="mb-4 flex items-start justify-between">
                         <div
@@ -276,13 +326,39 @@ export default function ProjectPage() {
                         >
                           <Code size={22} />
                         </div>
-                        <span
-                          title="Click to view project details"
-                          className="flex items-center gap-1.5 text-xs font-semibold opacity-100 transition-all sm:opacity-60 sm:group-hover:scale-105 sm:group-hover:opacity-100"
-                        >
-                          <span>View details</span>
-                          <ExternalLink size={18} />
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/project/showcase/${project.id}`}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              void navigate(
+                                `/project/showcase/${project.id}`,
+                                "Diving into showcase...",
+                              );
+                            }}
+                            title="Click to view project details"
+                            className="pointer-events-auto relative z-20 flex items-center gap-1.5 text-xs font-semibold opacity-100 transition-all sm:opacity-60 sm:hover:scale-105 sm:hover:opacity-100"
+                          >
+                            <span>View details</span>
+                            <ExternalLink size={18} />
+                          </Link>
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${project.title} live demo in a new tab`}
+                              className={`pointer-events-auto relative z-20 flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+                                isDarkMode
+                                  ? "bg-slate-800 text-cyan-400 hover:text-cyan-300"
+                                  : "bg-blue-900/40 text-blue-100 border border-white/10 hover:text-white"
+                              }`}
+                            >
+                              <span>Live demo</span>
+                              <ExternalLink size={16} />
+                            </a>
+                          )}
+                        </div>
                       </div>
                       <h3 className="mb-2 min-h-[3.5rem] text-xl font-bold leading-tight transition-colors group-hover:text-cyan-300">
                         {truncateText(project.title, 52)}
@@ -305,7 +381,7 @@ export default function ProjectPage() {
                     </div>
                   </div>
                 </motion.div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

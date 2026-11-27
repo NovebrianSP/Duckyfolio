@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   
   authors: [{ name: "Novebrian Setya Purwanto" }],
   
+  icons: {
+    icon: "/ducky.webp",
+  },
+
   openGraph: {
     title: "Duckfolio - Novebrian Setya Purwanto",
     description: "Navigating the ocean of code and diving into the web ecosystem as calmly as a duck on a lake",
@@ -44,7 +48,14 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ThemeProvider>
-          <WaveTransition>{children}</WaveTransition>
+          <WaveTransition>
+            {children}
+            <footer className="relative z-10 w-full border-t border-white/10 bg-slate-950/70 px-4 py-6 text-center text-sm text-slate-300 backdrop-blur-md">
+              <p>
+                © 2026 Novebrian Setya Purwanto. All rights reserved.
+              </p>
+            </footer>
+          </WaveTransition>
         </ThemeProvider>
       </body>
     </html>
