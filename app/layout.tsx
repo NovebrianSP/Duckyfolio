@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
+import CursorWaterTrail from "@/components/CursorWaterTrail";
 
 export const metadata: Metadata = {
   title: "Duckfolio | Novebrian Setya Purwanto's Portfolio",
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider>
           {children}
+          <CursorWaterTrail />
           <footer className="relative z-10 w-full border-t border-white/10 bg-slate-950/70 px-4 py-6 text-center text-sm text-slate-300 backdrop-blur-md">
             <p>
               © 2026 Novebrian Setya Purwanto. All rights reserved.

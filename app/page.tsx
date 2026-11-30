@@ -318,7 +318,7 @@ export default function WaterPortfolio() {
           style={{ y: sunY }}
         />
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[34%] opacity-70"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[20%] opacity-70 sm:h-[34%]"
           style={{ y: farWaterY }}
           aria-hidden="true"
         >
@@ -340,7 +340,7 @@ export default function WaterPortfolio() {
           </svg>
         </motion.div>
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[24%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[14%] sm:h-[24%]"
           style={{ y: nearWaterY }}
           aria-hidden="true"
         >
