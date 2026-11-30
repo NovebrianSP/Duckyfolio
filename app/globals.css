@@ -27,6 +27,7 @@ body {
 
 html,
 body {
+  scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -36,6 +37,101 @@ body::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
+
+.tech-bubble {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, 0.7);
+  background:
+    radial-gradient(ellipse at 29% 21%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.22) 12%, transparent 30%),
+    radial-gradient(circle at 50% 70%, rgba(56, 189, 248, 0.13) 0%, rgba(255, 255, 255, 0.07) 58%, rgba(255, 255, 255, 0.32) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.72),
+    inset 0 -12px 24px rgba(14, 165, 233, 0.12),
+    0 14px 35px rgba(8, 145, 178, 0.14);
+  backdrop-filter: blur(14px);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.tech-bubble-float {
+  animation: tech-bubble-float 5.5s ease-in-out infinite;
+}
+
+@keyframes tech-bubble-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.tech-bubble::before {
+  position: absolute;
+  top: 16%;
+  left: 18%;
+  width: 52px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.08));
+  content: "";
+  filter: blur(0.5px);
+  pointer-events: none;
+  transform: rotate(-32deg);
+}
+
+.tech-bubble::after {
+  position: absolute;
+  top: 33%;
+  left: 21%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 12px -8px 0 -2px rgba(255, 255, 255, 0.42);
+  content: "";
+  pointer-events: none;
+}
+
+.tech-bubble:hover {
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.82),
+    inset 0 -14px 28px rgba(14, 165, 233, 0.18),
+    0 20px 42px rgba(8, 145, 178, 0.2);
+  transform: translateY(-5px) scale(1.025);
+}
+
+.tech-bubble-dark {
+  border-color: rgba(207, 250, 254, 0.38);
+  background:
+    radial-gradient(ellipse at 29% 21%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.17) 12%, transparent 30%),
+    radial-gradient(circle at 50% 70%, rgba(34, 211, 238, 0.24) 0%, rgba(8, 47, 73, 0.28) 58%, rgba(255, 255, 255, 0.16) 100%);
+  box-shadow:
+    inset 0 2px 7px rgba(255, 255, 255, 0.38),
+    inset 0 -14px 26px rgba(34, 211, 238, 0.12),
+    0 14px 35px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-bubble,
+  .tech-bubble:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .tech-bubble-float {
+    animation: none;
+  }
 }
 
 @layer utilities {

@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
-import WaveTransition from "@/components/WaveTransition";
+import CursorWaterTrail from "@/components/CursorWaterTrail";
 
 export const metadata: Metadata = {
-  title: "Duckfolio | Portofolio Novebrian Setya Purwanto",
+  title: "Duckfolio | Novebrian Setya Purwanto's Portfolio",
   
-  description: "Duckfolio adalah website portofolio resmi Novebrian Setya Purwanto (Brian), seorang web developer yang berfokus pada ekosistem modern web development.",
+  description: "The official portfolio of Novebrian Setya Purwanto (Brian), a web developer focused on the modern web ecosystem.",
   
   keywords: ["Novebrian", "Brian", "Duckfolio", "Novebrian Setya Purwanto", "Web Developer Indonesia"],
   
@@ -48,14 +48,13 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ThemeProvider>
-          <WaveTransition>
-            {children}
-            <footer className="relative z-10 w-full border-t border-white/10 bg-slate-950/70 px-4 py-6 text-center text-sm text-slate-300 backdrop-blur-md">
-              <p>
-                © 2026 Novebrian Setya Purwanto. All rights reserved.
-              </p>
-            </footer>
-          </WaveTransition>
+          {children}
+          <CursorWaterTrail />
+          <footer className="relative z-10 w-full border-t border-white/10 bg-slate-950/70 px-4 py-6 text-center text-sm text-slate-300 backdrop-blur-md">
+            <p>
+              © 2026 Novebrian Setya Purwanto. All rights reserved.
+            </p>
+          </footer>
         </ThemeProvider>
       </body>
     </html>

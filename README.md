@@ -1,27 +1,20 @@
 # Duckfolio
 
-Duckfolio adalah website portofolio pribadi bertema danau, air, serta bebek.
-Website ini menampilkan profil dan kumpulan proyek dengan pengalaman visual
-interaktif, sehingga pengunjung seolah-olah menyelam dari permukaan air menuju
-bagian portofolio yang lebih dalam.
+Duckfolio is a personal portfolio with a lake-and-duck theme. Its main content
+is organized on one page with anchor navigation, layered parallax, and
+animations that respect reduced-motion preferences.
 
 ## Fitur
 
-- Halaman utama dengan tema permukaan danau.
-- Tombol **Selam ke Portofolio** untuk membuka halaman proyek.
-- Animasi transisi wave saat berpindah halaman.
-- Halaman project dengan:
-  - Informasi profil.
-  - Daftar proyek.
-  - Indikator progress scroll berbentuk bebek berenang.
-  - Efek bubble pada foto profil.
-  - Tombol **Kembali ke Permukaan** dengan transisi wave.
-- Mode terang dan gelap.
-- Efek riak air mengikuti pergerakan kursor.
-- Animasi elemen halaman menggunakan Framer Motion.
-- Scrollbar browser disembunyikan agar indikator bebek menjadi elemen visual
-  utama untuk progress scroll.
-- Tampilan responsif untuk berbagai ukuran layar.
+- English by default, with an Indonesian translation toggle.
+- Hero section with layered lake illustrations that move on scroll.
+- About, education, experience, tech stack, projects, and contact sections on
+  one page.
+- Scrollable technology-logo carousel with manual controls.
+- Anchor navigation, scroll progress indicator, and light/dark themes.
+- Responsive layout and entrance animations.
+- Legacy `/about`, `/project`, and `/project/showcase/[id]` URLs redirect to
+  the relevant sections on the home page.
 
 ## Teknologi
 
@@ -30,45 +23,19 @@ bagian portofolio yang lebih dalam.
 - [TypeScript](https://www.typescriptlang.org).
 - [Tailwind CSS](https://tailwindcss.com).
 - [Framer Motion](https://motion.dev).
-- [Lucide React](https://lucide.dev) untuk ikon.
-
-## Struktur Halaman
-
-### Halaman utama
-
-File: `app/page.tsx`
-
-Halaman utama berisi hero section, pilihan mode terang atau gelap, ilustrasi
-bebek, efek riak kursor, serta tombol **Selam ke Portofolio**. Navigasi tombol
-menjalankan animasi wave terlebih dahulu sebelum berpindah ke `/project`.
-
-### Halaman project
-
-File: `app/project/page.tsx`
-
-Halaman project menampilkan profil singkat dan daftar proyek. Bebek berenang di
-bagian atas halaman mengikuti posisi scroll sebagai indikator kedalaman
-portofolio. Tombol **Kembali ke Permukaan** menggunakan transisi yang sama untuk
-kembali ke halaman utama.
-
-### Transisi halaman
-
-File: `components/WaveTransition.tsx`
-
-Komponen ini membungkus seluruh halaman melalui `app/layout.tsx`. Navigasi
-menunggu wave menutupi halaman lama terlebih dahulu, kemudian halaman baru
-ditampilkan di balik wave sebelum wave bergerak turun untuk membukanya.
+- [Lucide React](https://lucide.dev) for interface icons.
+- [Simple Icons](https://simpleicons.org) for technology logos.
 
 ## Menjalankan Secara Lokal
 
-Pastikan Node.js dan npm sudah terpasang, kemudian jalankan:
+Ensure Node.js and npm are installed, then run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) pada browser.
+Open [http://localhost:3000](http://localhost:3000) in a browser.
 
 ## Perintah yang Tersedia
 
@@ -79,15 +46,10 @@ npm run start
 npm run lint
 ```
 
-- `npm run dev` menjalankan server development dengan hot refresh.
-- `npm run build` membuat build production.
-- `npm run start` menjalankan hasil build production.
-- `npm run lint` menjalankan pemeriksaan lint.
-
 ## Menyesuaikan Konten
 
-- Ubah konten halaman utama di `app/page.tsx`.
-- Ubah data dan tampilan proyek di `app/project/page.tsx`.
-- Ubah animasi transisi di `components/WaveTransition.tsx`.
-- Tambahkan atau ganti aset gambar di folder `public`.
-- Sesuaikan warna global dan perilaku scrollbar di `app/globals.css`.
+- Update page sections and navigation in `app/page.tsx`.
+- Update bilingual page copy in `data/portfolioCopy.ts`.
+- Update project data in `data/projects.ts`.
+- Replace photos and illustrations in `public`.
+- Adjust global colors and scroll behavior in `app/globals.css`.
