@@ -380,7 +380,7 @@ export default function WaterPortfolio() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-300"
+                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-cyan-300"
               >
                 {copy.hero.explore} <ArrowDown size={18} />
               </a>
@@ -594,7 +594,7 @@ export default function WaterPortfolio() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={() => scrollCarousel(-1)}
+                  onClick={() => scrollCarousel(1)}
                   aria-label={copy.skills.previous}
                   className={`flex h-11 w-11 items-center justify-center rounded-full border transition hover:bg-white/10 ${panelTone}`}
                 >
@@ -602,7 +602,7 @@ export default function WaterPortfolio() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollCarousel(1)}
+                  onClick={() => scrollCarousel(-1)}
                   aria-label={copy.skills.next}
                   className={`flex h-11 w-11 items-center justify-center rounded-full border transition hover:bg-white/10 ${panelTone}`}
                 >
