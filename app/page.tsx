@@ -2,6 +2,7 @@
 
 import { startTransition, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Rive from "@rive-app/react-canvas";
 import {
   motion,
   useReducedMotion,
@@ -405,15 +406,14 @@ export default function WaterPortfolio() {
                 reduceMotion ? undefined : { y: [0, -13, 0], rotate: [0, 2, 0] }
               }
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="relative h-48 w-48 sm:h-60 sm:w-60"
+              className="relative h-64 w-64 sm:h-80 sm:w-80"
             >
-              <Image
-                src="/ducky.webp"
-                alt={copy.hero.duckAlt}
-                fill
-                priority
-                sizes="(max-width: 640px) 192px, 240px"
-                className="object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.2)]"
+              <Rive
+                src="/mascot/duckfolio_mascot.riv"
+                stateMachine="DuckMascotController"
+                role="img"
+                aria-label={copy.hero.duckAlt}
+                className="h-full w-full object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.2)]"
               />
             </motion.div>
           </motion.div>
